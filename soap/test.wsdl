@@ -1,0 +1,78 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    name="OcarinoTestService"
+    targetNamespace="https://ocarino.github.io/soap"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="https://ocarino.github.io/soap"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <types>
+        <xsd:schema
+            targetNamespace="https://ocarino.github.io/soap">
+
+            <xsd:element name="ping">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element
+                            name="message"
+                            type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="pingResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element
+                            name="response"
+                            type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <message name="PingRequest">
+        <part name="parameters" element="tns:ping"/>
+    </message>
+
+    <message name="PingResponse">
+        <part name="parameters" element="tns:pingResponse"/>
+    </message>
+
+    <portType name="OcarinoTestPortType">
+        <operation name="ping">
+            <input message="tns:PingRequest"/>
+            <output message="tns:PingResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="OcarinoTestBinding"
+             type="tns:OcarinoTestPortType">
+        <soap:binding
+            style="document"
+            transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="ping">
+            <soap:operation soapAction="ping"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="OcarinoTestService">
+        <port name="OcarinoTestPort"
+              binding="tns:OcarinoTestBinding">
+            <soap:address
+                location="https://ocarino.github.io/soap"/>
+        </port>
+    </service>
+
+</definitions>
